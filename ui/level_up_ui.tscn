@@ -5,6 +5,9 @@
 [ext_resource type="Theme" uid="uid://bt8vtjms5jrhf" path="res://ui/theme/bonus_desc.tres" id="4_rjfvn"]
 [ext_resource type="Theme" uid="uid://dpeinux0ngift" path="res://ui/theme/bonus_label.tres" id="4_vphjb"]
 [ext_resource type="AudioStream" uid="uid://cqd6x1inmxynu" path="res://audio/effects/item/tada_sound.mp3" id="5_rjfvn"]
+[ext_resource type="Texture2D" uid="uid://mmkbge4bnmjl" path="res://sprites/menu/level_up_frame_03.png" id="6_jlyfc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jlyfc"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_rjfvn"]
 font = ExtResource("3_svggg")
@@ -68,6 +71,7 @@ grow_vertical = 2
 [node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=932606680]
 custom_minimum_size = Vector2(300, 190)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_jlyfc")
 
 [node name="BackgroundColor" type="ColorRect" parent="CenterContainer/PanelContainer" unique_id=374525926]
 layout_mode = 2
@@ -84,15 +88,15 @@ theme_override_constants/margin_bottom = 5
 layout_mode = 2
 theme_override_constants/separation = 8
 
+[node name="Separator" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1621123013]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+
 [node name="Title" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1519478952]
 layout_mode = 2
 text = "LEVEL UP"
 label_settings = SubResource("LabelSettings_rjfvn")
 horizontal_alignment = 1
-
-[node name="Separator" type="Control" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1621123013]
-custom_minimum_size = Vector2(0, 2)
-layout_mode = 2
 
 [node name="OptionsContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1709684898]
 layout_mode = 2
@@ -237,6 +241,10 @@ layout_mode = 2
 theme = ExtResource("4_rjfvn")
 text = "UNLOCK RING ATTACK"
 autowrap_mode = 3
+
+[node name="LevelUpFrame02" type="Sprite2D" parent="." unique_id=1176962628]
+position = Vector2(240, 143.00003)
+texture = ExtResource("6_jlyfc")
 
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option1" to="." method="_on_option_pressed" binds= [0]]
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option2" to="." method="_on_option_pressed" binds= [1]]
