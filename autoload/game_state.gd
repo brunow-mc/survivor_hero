@@ -116,11 +116,10 @@ func is_combat_allowed() -> bool:
 # -------------------------------------------------
 # RESTART GAME
 # -------------------------------------------------
-## Duração do ESCURECER do restart (segundos).
-const RESTART_FADE_OUT_TIME: float = 0.3
-
-## Duração do CLAREAR do restart, já na cena recarregada (segundos).
-const RESTART_FADE_IN_TIME: float = 0.7
+## PARTIDA do restart: segundos da tela escurecendo (a partida é do jogo, não
+## da fase). O clarear é o da chegada na fase: arrival_fade_seconds do
+## PlayerSpawner dela, como em qualquer chegada.
+const RESTART_DEPARTURE_FADE_SECONDS: float = 0.3
 
 ## Recarrega a fase atual, com fade. Mesmo caminho do go_to_scene(), com
 ## destino = a própria cena: quem aperta o botão (menu de pausa ou game over)
@@ -128,8 +127,8 @@ const RESTART_FADE_IN_TIME: float = 0.7
 func restart_game() -> void:
 	_go(
 		func() -> Error: return get_tree().reload_current_scene(),
-		RESTART_FADE_OUT_TIME,
-		RESTART_FADE_IN_TIME,
+		RESTART_DEPARTURE_FADE_SECONDS,
+		0.0,
 		"restart"
 	)
 
@@ -149,15 +148,19 @@ func restart_game() -> void:
 ## NÃO força o modo de jogo: quem declara é o StageConfig da cena destino. Uma
 ## cena que não é fase (o menu) fica no COMBAT padrão do autoload.
 ##
-## Durações vêm de quem chama, como em todo fade.
+## QUEM PARTE DECIDE O ESCURECER; ONDE SE CHEGA DECIDE O CLAREAR:
+##   departure_fade_seconds — de quem chama (a porta, o botão).
+##   O clarear vem do PlayerSpawner da cena destino (arrival_fade_seconds),
+##   lido já com a cena no lugar. fallback_arrival_fade_seconds vale só para
+##   destino SEM PlayerSpawner (o menu principal, por exemplo).
 ##
 ## scene_path: uid:// (o @export_file da porta grava uid). A cena é carregada
 ## só agora — nada a carrega antecipadamente.
-func go_to_scene(scene_path: String, fade_out_seconds: float = 0.0, fade_in_seconds: float = 0.0) -> void:
+func go_to_scene(scene_path: String, departure_fade_seconds: float = 0.0, fallback_arrival_fade_seconds: float = 0.0) -> void:
 	_go(
 		func() -> Error: return get_tree().change_scene_to_file(scene_path),
-		fade_out_seconds,
-		fade_in_seconds,
+		departure_fade_seconds,
+		fallback_arrival_fade_seconds,
 		scene_path
 	)
 
@@ -167,7 +170,7 @@ func go_to_scene(scene_path: String, fade_out_seconds: float = 0.0, fade_in_seco
 ##   o jogador → libera a pausa.
 ## Mora num autoload porque quem dispara (porta, menu) morre junto com a cena
 ## antiga no meio do caminho.
-func _go(do_swap: Callable, fade_out_seconds: float, fade_in_seconds: float, label: String) -> void:
+func _go(do_swap: Callable, departure_fade_seconds: float, fallback_arrival_fade_seconds: float, label: String) -> void:
 	if _changing_scene:
 		return  # uma troca por vez
 	_changing_scene = true
@@ -191,9 +194,9 @@ func _go(do_swap: Callable, fade_out_seconds: float, fade_in_seconds: float, lab
 
 	# Retém já na cena antiga, enquanto escurece.
 	HoldGlobal.hold(HoldGlobal.TRANSITION, "%s (saída)" % label)
-	await FadeGlobal.fade_out(fade_out_seconds, from_paused)
+	await FadeGlobal.fade_out(departure_fade_seconds, from_paused)
 
-	await _swap_scene_in_dark(do_swap, fade_in_seconds, label)
+	await _swap_scene_in_dark(do_swap, fallback_arrival_fade_seconds, label)
 
 # -------------------------------------------------
 # A METADE NO ESCURO (de _go)
@@ -201,7 +204,7 @@ func _go(do_swap: Callable, fade_out_seconds: float, fade_in_seconds: float, lab
 ## Chamada com a tela JÁ preta e _changing_scene JÁ ligado:
 ##   limpeza → retém de novo → troca → espera a cena nova → clareia → libera.
 ## do_swap: a troca em si (change_scene_to_file ou reload_current_scene).
-func _swap_scene_in_dark(do_swap: Callable, fade_in_seconds: float, label: String) -> void:
+func _swap_scene_in_dark(do_swap: Callable, fallback_arrival_fade_seconds: float, label: String) -> void:
 	# A limpeza zera TODAS as retenções (inclusive a da saída). Por isso a
 	# retenção da chegada é pedida de novo logo depois — senão o jogador
 	# ficaria livre durante a troca no escuro.
@@ -228,12 +231,33 @@ func _swap_scene_in_dark(do_swap: Callable, fade_in_seconds: float, label: Strin
 	while get_tree().current_scene == null or get_tree().current_scene == old_scene:
 		await get_tree().process_frame
 
-	await FadeGlobal.fade_in(fade_in_seconds)
+	# O clarear é de ONDE SE CHEGA: lido da cena nova, já no lugar.
+	await FadeGlobal.fade_in(_arrival_fade_seconds(fallback_arrival_fade_seconds))
 	# Antes de liberar: quem espera este sinal (StageConfig) já tem a própria
 	# retenção pedida, então não sobra nenhum frame solto entre as duas.
 	scene_arrival_finished.emit()
 	HoldGlobal.release(hold_id)
 	_changing_scene = false
+
+## Clarear da chegada: o arrival_fade_seconds do PlayerSpawner da cena atual
+## (o ponto de chegada da fase). Lido NA HORA, e não avisado antes pelo
+## spawner: um valor guardado neste autoload sobreviveria à troca e vazaria
+## para uma cena sem spawner. Sem PlayerSpawner (o menu, por exemplo), vale
+## o fallback de quem pediu a troca.
+func _arrival_fade_seconds(fallback: float) -> float:
+	var spawner: PlayerSpawner = _find_player_spawner(get_tree().current_scene)
+	return spawner.arrival_fade_seconds if spawner else fallback
+
+func _find_player_spawner(node: Node) -> PlayerSpawner:
+	if node == null:
+		return null
+	if node is PlayerSpawner:
+		return node
+	for child in node.get_children():
+		var found: PlayerSpawner = _find_player_spawner(child)
+		if found:
+			return found
+	return null
 
 # -------------------------------------------------
 # LIMPEZA COMPARTILHADA (toda troca de cena, via _go)

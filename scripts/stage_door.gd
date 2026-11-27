@@ -24,7 +24,7 @@ class_name StageDoor
 #
 # SEQUÊNCIA: toda dentro de GameStateGlobal.go_to_scene() — bloquear pausa,
 # reter, escurecer, trocar, clarear, liberar. Esta porta só detecta o jogador
-# e passa o destino e as durações: ela morre junto com a cena antiga no meio
+# e passa o destino e o tempo de escurecer: ela morre junto com a cena antiga no meio
 # do caminho, e um autoload sobrevive à troca.
 # =================================================
 
@@ -32,11 +32,13 @@ class_name StageDoor
 ## Inspector.
 @export_file("*.tscn") var destination: String = ""
 
-## Duração do ESCURECER, ainda na cena atual (segundos).
-const FADE_OUT_TIME: float = 0.7
-
-## Duração do CLAREAR, já na cena nova (segundos).
-const FADE_IN_TIME: float = 0.7
+# QUEM PARTE DECIDE O ESCURECER; ONDE SE CHEGA DECIDE O CLAREAR. Esta porta
+# só parte: o clarear é do PlayerSpawner da fase de destino
+# (arrival_fade_seconds). Calibrar na INSTÂNCIA, nunca na cena base.
+@export_group("Transition")
+## PARTIDA: segundos da tela escurecendo quando o jogador toca esta porta,
+## ainda na cena atual. 0 = corte seco.
+@export_range(0.0, 5.0, 0.05, "suffix:s") var departure_fade_seconds: float = 0.7
 
 
 func _ready() -> void:
@@ -56,7 +58,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 func _go() -> void:
 	print("🚪 StageDoor: '%s' → %s" % [name, destination])
-	GameStateGlobal.go_to_scene(destination, FADE_OUT_TIME, FADE_IN_TIME)
+	GameStateGlobal.go_to_scene(destination, departure_fade_seconds)
 
 
 func _validate_setup() -> void:

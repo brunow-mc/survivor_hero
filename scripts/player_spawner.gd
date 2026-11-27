@@ -34,6 +34,15 @@ class_name PlayerSpawner
 ## esquecimento, é a declaração do padrão.
 @export var forced_player: PackedScene = null
 
+# QUEM PARTE DECIDE O ESCURECER; ONDE SE CHEGA DECIDE O CLAREAR. Este nó é o
+# ponto de chegada da fase: o GameStateGlobal lê este valor na troca de cena,
+# com a tela ainda preta, e clareia com ele — venha o jogador de uma porta
+# de fase ou de um reinício. No F5/F6 não há fade. Calibrar na INSTÂNCIA.
+@export_group("Transition")
+## CHEGADA: segundos da tela clareando quando o jogador chega nesta fase.
+## Depois dele soma o arrival_hold_seconds do StageConfig. 0 = corte seco.
+@export_range(0.0, 5.0, 0.05, "suffix:s") var arrival_fade_seconds: float = 0.7
+
 
 func _ready() -> void:
 	# Um jogador por partida. Se a fase ainda tiver um posto à mão, criar o

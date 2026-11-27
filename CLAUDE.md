@@ -37,7 +37,7 @@ There are no automated tests. Manual playtesting is the only validation method.
 **Leaving a transient state returns to where the game WAS, never to a hardcoded COMBAT.** `resume_game()` restores `previous_state`; the level-up menu restores its own memory of the state it opened from.
 
 **Every stage DECLARES its own mode — `entities/stage_parts/stage_config.tscn` (`scripts/stage_config.gd`).** The state survives a scene change, so a stage that declares nothing inherits the previous one's mode. It declares in `_enter_tree()`, before anything in the stage starts.
-- **New stage checklist (state):** instance `stage_config.tscn` anywhere in the stage and set `Gameplay State` (and, if wanted, `Start Hold Seconds`) on that instance. Never set it on the base scene — that value would leak into every stage (same rule as `SpawnManagerConfig`).
+- **New stage checklist (state):** instance `stage_config.tscn` anywhere in the stage and set `Gameplay State` (and, if wanted, `Arrival Hold Seconds`) on that instance. Never set it on the base scene — that value would leak into every stage (same rule as `SpawnManagerConfig`).
 
 Full rules: `.claude/rules/gameplay-state.md`. It loads by itself with `game_state.gd`, `StageConfig`, `InputManager`, `LevelUpManager` and the pause menu; read it first when discussing game modes without opening those files. Covers why the gate is a blocklist, a safe house with enemies or items in it ("ghost mode"), freezing versus removing what is on screen, the level-up menu returning to the wrong mode, pause inside the level-up menu, which modes a stage may declare, and a stage that keeps the previous stage's mode.
 
