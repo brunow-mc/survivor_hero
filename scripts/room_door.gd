@@ -47,13 +47,18 @@ class_name RoomDoor
 ## porta. Valor aproximado — o aviso é rede de segurança, não medida exata.
 const ARRIVAL_CLEARANCE: float = 6.0
 
-## Duração do ESCURECER (segundos): o jogador para na porta e a tela vai ao
-## preto. O movimento acontece com a tela totalmente preta.
-const HOLD_BEFORE_MOVE: float = 0.25
-
-## Duração do CLAREAR (segundos): a tela volta já na sala nova, com o jogador
-## ainda parado. Ele só volta a responder ao fim.
-const HOLD_AFTER_MOVE: float = 0.25
+# QUEM PARTE DECIDE O ESCURECER; ONDE SE CHEGA DECIDE O CLAREAR. Toda porta
+# de mão dupla é ora partida, ora chegada, por isso tem os dois campos.
+# Calibrar na INSTÂNCIA dentro da fase, nunca na cena base (vazaria para
+# todas as portas).
+@export_group("Transition")
+## PARTIDA: segundos da tela escurecendo quando o jogador TOCA esta porta.
+## O movimento acontece com a tela totalmente preta. 0 = corte seco.
+## Numa porta só de chegada (sem partner) nunca é usado.
+@export_range(0.0, 5.0, 0.05, "suffix:s") var departure_fade_seconds: float = 0.25
+## CHEGADA: segundos da tela clareando quando o jogador CHEGA por esta porta
+## (vindo da parceira). Ele só volta a responder ao fim. 0 = corte seco.
+@export_range(0.0, 5.0, 0.05, "suffix:s") var arrival_fade_seconds: float = 0.25
 
 
 func _ready() -> void:
@@ -76,12 +81,14 @@ func _cross(body: Node2D) -> void:
 
 	# O escurecer também tira o movimento de dentro do callback da física
 	# (onde o toque chegou), que é onde a Godot prefere não ver corpos mexendo.
-	await FadeGlobal.fade_out(HOLD_BEFORE_MOVE)
+	await FadeGlobal.fade_out(departure_fade_seconds)
+	# Lido ANTES de mover: a parceira é a porta de chegada.
+	var arrival_fade: float = partner.arrival_fade_seconds if is_instance_valid(partner) else arrival_fade_seconds
 	if is_instance_valid(body) and is_instance_valid(partner):
 		body.global_position = partner.get_arrival_position()
 		print("🚪 RoomDoor: '%s' → '%s'" % [name, partner.name])
 
-	await FadeGlobal.fade_in(HOLD_AFTER_MOVE)
+	await FadeGlobal.fade_in(arrival_fade)
 	HoldGlobal.release(hold_id)
 
 

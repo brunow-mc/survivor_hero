@@ -59,14 +59,14 @@ Trabalho em aberto do Survivor Hero. Atualizar quando um item surgir ou terminar
 
 ## Calibragem
 
-- Silhuetas (`outline_color`, `fill_alpha`, `tolerance`), `start_hold_seconds`, `initial_spawn_delay`, `fallback_*` do snowflake, `FADE_*` da chamber, `swap_sound_*`, `HOLD_BEFORE_MOVE`/`HOLD_AFTER_MOVE`, `MAIN_MENU_FADE_*`, `orbit_speed_effectiveness`
+- Silhuetas (`outline_color`, `fill_alpha`, `tolerance`), `start_hold_seconds`, `initial_spawn_delay`, `fallback_*` do snowflake, `FADE_*` da chamber, `swap_sound_*`, `departure_fade_seconds`/`arrival_fade_seconds` das RoomDoors (Inspector, por instância), `MAIN_MENU_FADE_*`, `orbit_speed_effectiveness`
 - `ARRIVAL_CLEARANCE` (6.0)
 - `SpawnManagerConfig` merece atenção: muitas variáveis ainda não foram bem trabalhadas. Exemplo visto em teste: os inimigos precisam ficar muito longe para o teleporte agir (distâncias, margens da faixa de spawn e afins)
 - `steer_enemy_clearance` do gator: falta calibrar. Antes disso, Claude explica ao usuário como esse valor funciona, pois ele ainda não ficou totalmente claro
 
 ## Fases, portas e personagens
 
-- Tempos de fade no Inspector: `RoomDoor` (escurecer como entrada, clarear como chegada), `StageDoor` (escurecer) e clarear de chegada da fase (`PlayerSpawner` recomendado). Decidido: clarear de chegada no `PlayerSpawner`, reinício também por ele, chamber entra. Nomes dos campos propostos; aguardando aprovação
+- Tempos de fade no Inspector: `RoomDoor` (escurecer como entrada, clarear como chegada), `StageDoor` (escurecer) e clarear de chegada da fase (`PlayerSpawner` recomendado). Decidido: clarear de chegada no `PlayerSpawner`, reinício também por ele, chamber entra. Nomes aprovados (`departure_fade_seconds`, `arrival_fade_seconds`, grupo `Transition`; `start_hold_seconds` vira `arrival_hold_seconds`). Passo 1 (RoomDoor) concluído e testado. Próximo: passo 2 (StageDoor, PlayerSpawner, GameStateGlobal, reinício, constantes do game over, renomear o hold do StageConfig) e passo 3 (chamber). Orientar o usuário a calibrar o arrival_hold_seconds
 - Room doors da stage_01: ajustar ao level design
 - Horda segue o jogador entre salas: manter ou purgar
 - Porta trancada
