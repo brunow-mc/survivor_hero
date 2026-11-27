@@ -66,6 +66,7 @@ Trabalho em aberto do Survivor Hero. Atualizar quando um item surgir ou terminar
 
 ## Fases, portas e personagens
 
+- Tempos de fade no Inspector: `RoomDoor` (escurecer como entrada, clarear como chegada), `StageDoor` (escurecer) e clarear de chegada da fase (`PlayerSpawner` recomendado). Decidido: clarear de chegada no `PlayerSpawner`, reinício também por ele, chamber entra. Nomes dos campos propostos; aguardando aprovação
 - Room doors da stage_01: ajustar ao level design
 - Horda segue o jogador entre salas: manter ou purgar
 - Porta trancada
