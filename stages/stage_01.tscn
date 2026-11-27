@@ -58,7 +58,6 @@ size = Vector2(16, 16)
 position = Vector2(0, 12)
 
 [node name="StageConfig" parent="." unique_id=1629844905 instance=ExtResource("2_c4ntl")]
-start_hold_seconds = 0.5
 
 [node name="Camera" parent="." unique_id=815368857 instance=ExtResource("3_xt4xj")]
 
