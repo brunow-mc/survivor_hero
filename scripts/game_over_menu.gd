@@ -2,13 +2,9 @@ extends CanvasLayer
 
 @export var game_over_delay: float = 2.5
 
-const MAIN_MENU_SCENE: String = "uid://dfacry0fayx68"  # uid = ui/main_menu.tscn
-
-## Fades ao ir para o menu principal (segundos). PARTIDA: a tela escurecendo
-## sobre o game over. CHEGADA: o menu não tem PlayerSpawner, então este é o
-## clarear usado (o fallback de go_to_scene).
+## PARTIDA para o menu principal: segundos da tela escurecendo sobre o game
+## over. O clarear é do menu (SceneArrival dele).
 const MAIN_MENU_DEPARTURE_FADE_SECONDS: float = 0.3
-const MAIN_MENU_ARRIVAL_FADE_SECONDS: float = 0.3
 
 @onready var restart_btn: Button = $CenterContainer/VBoxContainer/Restart_Btn
 @onready var main_menu_btn: Button = $CenterContainer/VBoxContainer/MainMenu_Btn
@@ -50,7 +46,7 @@ func _on_main_menu_btn_pressed() -> void:
 	# continuava PLAYER_DEAD) e o bloqueio de pausa. Não despausa à mão: o
 	# go_to_scene() detecta a árvore pausada, escurece com ela congelada e
 	# despausa na ordem certa.
-	GameStateGlobal.go_to_scene(MAIN_MENU_SCENE, MAIN_MENU_DEPARTURE_FADE_SECONDS, MAIN_MENU_ARRIVAL_FADE_SECONDS)
+	GameStateGlobal.go_to_main_menu(MAIN_MENU_DEPARTURE_FADE_SECONDS)
 
 
 func _on_quit_btn_pressed() -> void:

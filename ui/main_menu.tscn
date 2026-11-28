@@ -1,3 +1,7 @@
 [gd_scene format=3 uid="uid://dfacry0fayx68"]
 
-[node name="MainMenu" type="Node2D"]
+[ext_resource type="PackedScene" uid="uid://cujjqihiuw82m" path="res://entities/stage_parts/scene_arrival.tscn" id="1_t7e0r"]
+
+[node name="MainMenu" type="Node2D" unique_id=1844131501]
+
+[node name="SceneArrival" parent="." unique_id=1312649367 instance=ExtResource("1_t7e0r")]

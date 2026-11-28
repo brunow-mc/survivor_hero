@@ -150,9 +150,9 @@ func restart_game() -> void:
 ##
 ## QUEM PARTE DECIDE O ESCURECER; ONDE SE CHEGA DECIDE O CLAREAR:
 ##   departure_fade_seconds — de quem chama (a porta, o botão).
-##   O clarear vem do PlayerSpawner da cena destino (arrival_fade_seconds),
-##   lido já com a cena no lugar. fallback_arrival_fade_seconds vale só para
-##   destino SEM PlayerSpawner (o menu principal, por exemplo).
+##   O clarear vem do ponto de chegada da cena destino — PlayerSpawner numa
+##   fase, SceneArrival numa cena sem jogador —, lido já com a cena no lugar.
+##   fallback_arrival_fade_seconds vale só para destino sem nenhum dos dois.
 ##
 ## scene_path: uid:// (o @export_file da porta grava uid). A cena é carregada
 ## só agora — nada a carrega antecipadamente.
@@ -239,25 +239,50 @@ func _swap_scene_in_dark(do_swap: Callable, fallback_arrival_fade_seconds: float
 	HoldGlobal.release(hold_id)
 	_changing_scene = false
 
-## Clarear da chegada: o arrival_fade_seconds do PlayerSpawner da cena atual
-## (o ponto de chegada da fase). Lido NA HORA, e não avisado antes pelo
-## spawner: um valor guardado neste autoload sobreviveria à troca e vazaria
-## para uma cena sem spawner. Sem PlayerSpawner (o menu, por exemplo), vale
-## o fallback de quem pediu a troca.
+## Clarear da chegada: o arrival_fade_seconds do PONTO DE CHEGADA da cena
+## atual, nesta ordem:
+##   PlayerSpawner (fase) → SceneArrival (cena sem jogador: menu, título)
+##   → fallback de quem pediu a troca, com aviso.
+## Lido NA HORA, e não avisado antes pela cena: um valor guardado neste
+## autoload sobreviveria à troca e vazaria para a próxima cena.
 func _arrival_fade_seconds(fallback: float) -> float:
-	var spawner: PlayerSpawner = _find_player_spawner(get_tree().current_scene)
-	return spawner.arrival_fade_seconds if spawner else fallback
+	var scene: Node = get_tree().current_scene
+	var spawner: PlayerSpawner = _find_first(scene, func(n): return n is PlayerSpawner)
+	if spawner:
+		return spawner.arrival_fade_seconds
+	var arrival: SceneArrival = _find_first(scene, func(n): return n is SceneArrival)
+	if arrival:
+		return arrival.arrival_fade_seconds
+	push_warning("GameState: a cena '%s' não tem PlayerSpawner nem SceneArrival. Clareou com %.2f s (reserva de quem pediu a troca). Instancie entities/stage_parts/scene_arrival.tscn para ela decidir o próprio clarear." % [
+		scene.scene_file_path.get_file() if scene else "?", fallback
+	])
+	return fallback
 
-func _find_player_spawner(node: Node) -> PlayerSpawner:
+## Primeiro nó de `node` (ele incluído) que passa em `test`, ou null.
+func _find_first(node: Node, test: Callable) -> Node:
 	if node == null:
 		return null
-	if node is PlayerSpawner:
+	if test.call(node):
 		return node
 	for child in node.get_children():
-		var found: PlayerSpawner = _find_player_spawner(child)
+		var found: Node = _find_first(child, test)
 		if found:
 			return found
 	return null
+
+# -------------------------------------------------
+# MAIN MENU (todo caminho para o menu principal)
+# -------------------------------------------------
+## Único lugar que conhece a cena do menu principal. Quem leva ao menu (game
+## over, menu de pausa) chama go_to_main_menu() com o PRÓPRIO escurecer; o
+## clarear é do menu, pelo SceneArrival dele.
+const MAIN_MENU_SCENE: String = "uid://dfacry0fayx68"  # uid = ui/main_menu.tscn
+
+## Vai ao menu principal. departure_fade_seconds: o escurecer de quem chama.
+## Funciona com a árvore pausada (menu de pausa, game over), como todo
+## go_to_scene().
+func go_to_main_menu(departure_fade_seconds: float) -> void:
+	go_to_scene(MAIN_MENU_SCENE, departure_fade_seconds)
 
 # -------------------------------------------------
 # LIMPEZA COMPARTILHADA (toda troca de cena, via _go)
