@@ -27,9 +27,9 @@ color = Color(0, 0, 0, 0.627451)
 
 [node name="Menu_Holder" type="VBoxContainer" parent="." unique_id=214392735]
 offset_left = 171.5
-offset_top = 93.5
+offset_top = 85.5
 offset_right = 309.5
-offset_bottom = 162.5
+offset_bottom = 181.5
 theme_override_constants/separation = 12
 
 [node name="Resume_Btn" type="Button" parent="Menu_Holder" unique_id=1731909565]
@@ -44,6 +44,11 @@ layout_mode = 2
 theme = ExtResource("1_5mxpo")
 text = "RESTART"
 
+[node name="MainMenu_Btn" type="Button" parent="Menu_Holder" unique_id=1232048503]
+layout_mode = 2
+theme = ExtResource("1_5mxpo")
+text = "MAIN MENU"
+
 [node name="Quit_Btn" type="Button" parent="Menu_Holder" unique_id=315523037]
 layout_mode = 2
 theme = ExtResource("1_5mxpo")
@@ -52,4 +57,5 @@ text = "QUIT GAME"
 [connection signal="timeout" from="Reload_Timer" to="." method="_on_reload_timer_timeout"]
 [connection signal="pressed" from="Menu_Holder/Resume_Btn" to="." method="_on_resume_btn_pressed"]
 [connection signal="pressed" from="Menu_Holder/Restart_Btn" to="." method="_on_restart_btn_pressed"]
+[connection signal="pressed" from="Menu_Holder/MainMenu_Btn" to="." method="_on_main_menu_btn_pressed"]
 [connection signal="pressed" from="Menu_Holder/Quit_Btn" to="." method="_on_quit_btn_pressed"]

@@ -59,15 +59,13 @@ Trabalho em aberto do Survivor Hero. Atualizar quando um item surgir ou terminar
 
 ## Calibragem
 
-- Silhuetas (`outline_color`, `fill_alpha`, `tolerance`), `arrival_hold_seconds` (StageConfig; hoje 0, orientar o usuário), `arrival_fade_seconds` (PlayerSpawner, por fase), `departure_fade_seconds` (StageDoor, por instância), `initial_spawn_delay`, `fallback_*` do snowflake, fades da chamber (`departure/arrival_fade_seconds`, cena base ou instância), `swap_sound_*`, `departure_fade_seconds`/`arrival_fade_seconds` das RoomDoors (Inspector, por instância), `MAIN_MENU_DEPARTURE_FADE_SECONDS` (game over), `arrival_fade_seconds` do SceneArrival do menu principal, `RESTART_DEPARTURE_FADE_SECONDS`, `orbit_speed_effectiveness`
+- Silhuetas (`outline_color`, `fill_alpha`, `tolerance`), `arrival_hold_seconds` (StageConfig; hoje 0, orientar o usuário), `arrival_fade_seconds` (PlayerSpawner, por fase), `departure_fade_seconds` (StageDoor, por instância), `initial_spawn_delay`, `fallback_*` do snowflake, fades da chamber (`departure/arrival_fade_seconds`, cena base ou instância), `swap_sound_*`, `departure_fade_seconds`/`arrival_fade_seconds` das RoomDoors (Inspector, por instância), `MAIN_MENU_DEPARTURE_FADE_SECONDS` (game over e menu de pausa), `arrival_fade_seconds` do SceneArrival do menu principal, `RESTART_DEPARTURE_FADE_SECONDS`, `orbit_speed_effectiveness`
 - `ARRIVAL_CLEARANCE` (6.0)
 - `SpawnManagerConfig` merece atenção: muitas variáveis ainda não foram bem trabalhadas. Exemplo visto em teste: os inimigos precisam ficar muito longe para o teleporte agir (distâncias, margens da faixa de spawn e afins)
 - `steer_enemy_clearance` do gator: falta calibrar. Antes disso, Claude explica ao usuário como esse valor funciona, pois ele ainda não ficou totalmente claro
 
 ## Fases, portas e personagens
 
-- PRÓXIMO TRABALHO (proposta aprovada), nesta ordem:
-  - [EM ANDAMENTO: usuário monta o botão] Botão "Main Menu" no menu de pausa: o usuário monta o botão na cena; o script chama `go_to_main_menu()` com o escurecer próprio do menu de pausa
 - Room doors da stage_01: ajustar ao level design
 - Horda segue o jogador entre salas: manter ou purgar
 - Porta trancada
