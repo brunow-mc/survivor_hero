@@ -36,14 +36,6 @@ class_name Chamber
 
 enum State { ACTIVE, LOCKED, SELECTED }
 
-## Duração do ESCURECER antes da troca (segundos).
-const FADE_OUT_TIME: float = 0.7
-
-## Duração do CLAREAR depois da troca (segundos). É também a hesitação do
-## personagem novo: a retenção segura o jogador e o início dos ataques até
-## a tela clarear (HoldGlobal.SCENE_ARRIVAL).
-const FADE_IN_TIME: float = 0.7
-
 ## Folga mínima entre o ExitPoint e a TouchArea desta chamber (px). Margem
 ## aproximada para o colisor dos pés do personagem.
 const EXIT_CLEARANCE: float = 6.0
@@ -87,6 +79,18 @@ const EXIT_CLEARANCE: float = 6.0
 @export var swap_sound: AudioStream
 @export var swap_sound_volume_db: float = 0.0
 @export var swap_sound_pitch_scale: float = 1.0
+
+# QUEM PARTE DECIDE O ESCURECER; ONDE SE CHEGA DECIDE O CLAREAR. A chamber é
+# as duas coisas: o personagem antigo parte, o novo chega. VALOR NA CENA BASE
+# vale para todas as chambers (como o som); uma instância muda só a si.
+@export_group("Transition")
+## PARTIDA: segundos da tela escurecendo depois do toque, com o personagem
+## antigo. 0 = corte seco.
+@export_range(0.0, 5.0, 0.05, "suffix:s") var departure_fade_seconds: float = 0.7
+## CHEGADA: segundos da tela clareando já com o personagem novo. É também a
+## hesitação dele: a retenção segura o jogador e o início dos ataques até a
+## tela clarear (HoldGlobal.SCENE_ARRIVAL). 0 = corte seco.
+@export_range(0.0, 5.0, 0.05, "suffix:s") var arrival_fade_seconds: float = 0.7
 
 
 func _ready() -> void:
@@ -181,7 +185,7 @@ func _swap(old_player: Node2D) -> void:
 	if swap_sound:
 		AudioManagerGlobal.play_sound_2d(swap_sound, global_position, swap_sound_volume_db, swap_sound_pitch_scale)
 
-	await FadeGlobal.fade_out(FADE_OUT_TIME)
+	await FadeGlobal.fade_out(departure_fade_seconds)
 
 	# No escuro. Escolher primeiro: o sinal faz TODAS as chambers trocarem de
 	# imagem aqui (esta fica vazia, a do anterior volta a mostrá-lo).
@@ -198,7 +202,7 @@ func _swap(old_player: Node2D) -> void:
 	var at: Vector2 = exit_point.global_position if exit_point else global_position
 	PlayerSpawner.spawn(player_scene, at, self)
 
-	await FadeGlobal.fade_in(FADE_IN_TIME)
+	await FadeGlobal.fade_in(arrival_fade_seconds)
 	HoldGlobal.release(ticket)
 
 
