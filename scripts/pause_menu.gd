@@ -4,7 +4,7 @@ extends CanvasLayer
 ## de pausa. O clarear é do menu principal (SceneArrival dele).
 const MAIN_MENU_DEPARTURE_FADE_SECONDS: float = 0.3
 
-@onready var resume_btn: Button = $Menu_Holder/Resume_Btn
+@onready var resume_btn: Button = $VBoxContainer/Resume_Btn
 @onready var reload_timer: Timer = $Reload_Timer
 
 

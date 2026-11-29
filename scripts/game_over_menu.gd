@@ -6,9 +6,9 @@ extends CanvasLayer
 ## over. O clarear é do menu (SceneArrival dele).
 const MAIN_MENU_DEPARTURE_FADE_SECONDS: float = 0.3
 
-@onready var restart_btn: Button = $CenterContainer/VBoxContainer/Restart_Btn
-@onready var main_menu_btn: Button = $CenterContainer/VBoxContainer/MainMenu_Btn
-@onready var quit_btn: Button = $CenterContainer/VBoxContainer/Quit_Btn
+@onready var restart_btn: Button = $VBoxContainer/Restart_Btn
+@onready var main_menu_btn: Button = $VBoxContainer/MainMenu_Btn
+@onready var quit_btn: Button = $VBoxContainer/Quit_Btn
 
 
 func _ready() -> void:
