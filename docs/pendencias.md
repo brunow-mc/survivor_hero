@@ -93,4 +93,7 @@ Trabalho em aberto do Survivor Hero. Atualizar quando um item surgir ou terminar
 - `enemy-steering.md`: rever "cheapest navigation lever" e os ~370 µs, medidos antes do `NavmeshMerger`. `performance.md` diz que `path_recalc_interval` não é alavanca de desempenho
 - Prioridade no steering
 - Forma do `is_combat_allowed()`
-- Menu de pausa: apertar Resume durante a espera do `Reload_Timer` não cancela o restart
+- Padronizar `pause_menu.gd` e `game_over_menu.gd`: decidido — modelo enxuto, ajudante `_delayed()` comum, `BUTTON_DELAY = 0.2` por menu, guard travando todos os botoes (zerado ao reabrir o menu), so a var do botao de foco, sai o node `Reload_Timer`. Scripts alinhados mas independentes. Confirmar desenho final e implementar um menu por vez. Base compartilhado adiado para o level_up
+- ESC e botao de pausa do controle durante o atraso de botao: pausam por outro caminho (InputManager), fora do guard botao a botao. Os dois funcionam igual no jogo; a solucao futura resolve ambos
+- Padronizar pause_menu.gd e game_over_menu.gd (análise feita): mesmo idioma, atraso de botão em código (sai o node Reload_Timer) e compartilhado por todos os botões dos dois menus, com guard. game_over_menu.gd tem vars  mortas (main_menu_btn, quit_btn). Base compartilhado fica para quando o level_up_ui entrar. Aguardando decisões (valor do atraso; Resume durante o atraso; caminho A/B; vars por botão)
+- Menu de pausa: apertar Resume durante a espera do atraso do RESTART não cancela o restart — resolver junto da padronização (guard bloqueia, ou atraso cancelável)
