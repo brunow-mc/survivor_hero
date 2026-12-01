@@ -148,4 +148,4 @@ pause={
 
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="mobile"
-environment/defaults/default_clear_color=Color(0.38928655, 0.38928664, 0.38928658, 1)
+environment/defaults/default_clear_color=Color(0.27752757, 0.27752775, 0.27752772, 1)

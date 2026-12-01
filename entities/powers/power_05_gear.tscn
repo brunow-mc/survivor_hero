@@ -16,7 +16,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5stop")
 }],
-"loop": false,
+"loop": 0,
 "name": &"spin",
 "speed": 7.0
 }]
@@ -29,10 +29,11 @@ monitorable = false
 script = ExtResource("1_5stop")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=45532688]
+visible = false
 shape = SubResource("CircleShape2D_h4qhj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=103602030]
-self_modulate = Color(0.7923846, 0.9607386, 0.9776916, 1)
+modulate = Color(0.78837585, 0.8847711, 0.9583916, 1)
 sprite_frames = SubResource("SpriteFrames_aw3dw")
 animation = &"spin"
 frame_progress = 0.13500501
