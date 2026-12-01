@@ -1,14 +1,24 @@
 extends CanvasLayer
 
+## Espera entre a derrota e o menu aparecer (segundos). NÃO é atraso de botão:
+## é o tempo entre o player morrer e esta tela surgir. Mantido como está.
 @export var game_over_delay: float = 2.5
 
 ## PARTIDA para o menu principal: segundos da tela escurecendo sobre o game
 ## over. O clarear é do menu (SceneArrival dele).
 const MAIN_MENU_DEPARTURE_FADE_SECONDS: float = 0.3
 
+## Hesitação entre clicar num botão e a ação acontecer (segundos). Vale para
+## TODOS os botões deste menu. Curto de propósito: nos botões que trocam de
+## cena ele SOMA ao escurecer da transição. Cada menu tem a sua constante.
+const BUTTON_DELAY: float = 0.2
+
 @onready var restart_btn: Button = $VBoxContainer/Restart_Btn
-@onready var main_menu_btn: Button = $VBoxContainer/MainMenu_Btn
-@onready var quit_btn: Button = $VBoxContainer/Quit_Btn
+
+## Um botão por vez: ligado no primeiro clique, trava os demais durante a
+## hesitação. Zerado ao mostrar o menu. NÃO cobre ESC / botão de pausa do
+## controle, que pausam por outro caminho (InputManager) — pendência.
+var _acting: bool = false
 
 
 func _ready() -> void:
@@ -25,29 +35,40 @@ func _on_game_state_changed(state: int) -> void:
 
 
 func _show_game_over_delayed() -> void:
+	# Timer com process_always FALSE: a árvore AINDA não está pausada (a morte
+	# acontece em jogo), então ele marca normalmente. O de _delayed é o oposto.
 	await get_tree().create_timer(game_over_delay, false).timeout
 
 	visible = true
+	_acting = false
 	GameStateGlobal.show_game_over()  # via GameStateGlobal em vez de get_tree().paused diretamente
 	restart_btn.grab_focus()
 
 
-# ------------------------
-# BUTTONS
-# ------------------------
+# -------------------------------------------------
+# AÇÃO DOS BOTÕES
+# Toda ação passa por _delayed: trava os outros botões, espera a hesitação e
+# age. O timer marca COM A ÁRVORE PAUSADA (padrão de create_timer), preciso
+# aqui porque o game over pausa a árvore ao aparecer (show_game_over).
+# -------------------------------------------------
+func _delayed(action: Callable) -> void:
+	if _acting:
+		return
+	_acting = true
+	await get_tree().create_timer(BUTTON_DELAY).timeout
+	action.call()
+
 
 func _on_restart_btn_pressed() -> void:
-	GameStateGlobal.restart_game()
+	_delayed(GameStateGlobal.restart_game)
 
 
 func _on_main_menu_btn_pressed() -> void:
-	# Pelo go_to_scene(), nunca por change_scene_to_file() cru: a troca crua
-	# pulava a limpeza (spawn seguia ligado, sons atravessavam, o estado
-	# continuava PLAYER_DEAD) e o bloqueio de pausa. Não despausa à mão: o
-	# go_to_scene() detecta a árvore pausada, escurece com ela congelada e
-	# despausa na ordem certa.
-	GameStateGlobal.go_to_main_menu(MAIN_MENU_DEPARTURE_FADE_SECONDS)
+	# Pelo go_to_main_menu() (um go_to_scene()): detecta a árvore pausada,
+	# escurece congelado, faz a limpeza (o estado deixa de ser PLAYER_DEAD) e
+	# despausa na ordem certa. Nunca por troca crua.
+	_delayed(GameStateGlobal.go_to_main_menu.bind(MAIN_MENU_DEPARTURE_FADE_SECONDS))
 
 
 func _on_quit_btn_pressed() -> void:
-	get_tree().quit()
+	_delayed(get_tree().quit)
