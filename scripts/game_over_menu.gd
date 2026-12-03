@@ -6,7 +6,7 @@ extends CanvasLayer
 
 ## PARTIDA para o menu principal: segundos da tela escurecendo sobre o game
 ## over. O clarear é do menu (SceneArrival dele).
-const MAIN_MENU_DEPARTURE_FADE_SECONDS: float = 0.3
+const MAIN_MENU_DEPARTURE_FADE_SECONDS: float = 0.2
 
 ## Hesitação entre clicar num botão e a ação acontecer (segundos). Vale para
 ## TODOS os botões deste menu. Curto de propósito: nos botões que trocam de

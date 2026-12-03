@@ -119,7 +119,7 @@ func is_combat_allowed() -> bool:
 ## PARTIDA do restart: segundos da tela escurecendo (a partida é do jogo, não
 ## da fase). O clarear é o da chegada na fase: arrival_fade_seconds do
 ## PlayerSpawner dela, como em qualquer chegada.
-const RESTART_DEPARTURE_FADE_SECONDS: float = 0.3
+const RESTART_DEPARTURE_FADE_SECONDS: float = 0.2
 
 ## Recarrega a fase atual, com fade. Mesmo caminho do go_to_scene(), com
 ## destino = a própria cena: quem aperta o botão (menu de pausa ou game over)
