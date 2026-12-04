@@ -3,7 +3,7 @@ paths:
   - "autoload/xp_manager.gd"
   - "autoload/level_up_manager.gd"
   - "scripts/xp_item.gd"
-  - "scripts/level_up_ui.gd"
+  - "scripts/level_up_menu.gd"
   - "scripts/xp_bar.gd"
   - "scripts/loadout_bar.gd"
   - "entities/items/**"
@@ -30,7 +30,7 @@ paths:
 
 Key facts: `base_xp_requirement` sets level 1's cost and anchors **every** mode (level 1 always costs `base`, since all four formulas equal `base` at level 1). `xp_scaling_factor` is used by **EXPONENTIAL only**; `xp_power_exponent` by **POWER only**. `xp_to_next_level` is an **output** (recomputed each level), never an input — editing it does nothing. The requirement is only one side of pacing; XP *supply* (drop rate + item value) is the other — tune the curve first, then the drops. (Concrete factor/exponent/base values are live calibration, not documented here.)
 
-**Implicit level-up queue** — `XPManager._check_level_up()` grants at most **1 level per call** (`if`, not `while`) and is blocked by `is_waiting_for_upgrade` while a menu is pending. Surplus XP stays in `current_xp` and acts as the queue: when the player confirms a choice, `LevelUpManager.apply_upgrade()` calls `XPManagerGlobal.upgrade_selected()`, which re-checks the surplus — if it covers another level, a new menu opens **synchronously** and the game stays paused in UPGRADE (no COMBAT flicker between chained menus). Two ordering constraints keep the synchronous chain working: `apply_upgrade()` re-checks *before* unpausing (and returns without unpausing if a new menu opened), and `level_up_ui._on_option_pressed()` hides the menu *before* emitting `option_selected` (hiding after would erase the newly opened menu).
+**Implicit level-up queue** — `XPManager._check_level_up()` grants at most **1 level per call** (`if`, not `while`) and is blocked by `is_waiting_for_upgrade` while a menu is pending. Surplus XP stays in `current_xp` and acts as the queue: when the player confirms a choice, `LevelUpManager.apply_upgrade()` calls `XPManagerGlobal.upgrade_selected()`, which re-checks the surplus — if it covers another level, a new menu opens **synchronously** and the game stays paused in UPGRADE (no COMBAT flicker between chained menus). Two ordering constraints keep the synchronous chain working: `apply_upgrade()` re-checks *before* unpausing (and returns without unpausing if a new menu opened), and `level_up_menu._on_option_pressed()` hides the menu *before* emitting `option_selected` (hiding after would erase the newly opened menu).
 
 **XPBar is pause-immune** — `process_mode = PROCESS_MODE_ALWAYS` so level-up animations (label pulse, bar fill) complete behind the paused upgrade menu. New XP can't enter during the pause (`add_xp` is gated by `is_combat_allowed()`), but a chained level-up does change the values: `_level_up()` subtracts from `current_xp` and emits `xp_changed` with the game paused. Gotcha: `get_tree().create_timer()` inside XPBar sequences must pass `process_always = true` — SceneTree timers ignore the node's `process_mode` and would freeze the animation chain mid-sequence.
 

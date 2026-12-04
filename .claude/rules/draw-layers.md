@@ -6,7 +6,7 @@ paths:
   - "debug/**"
   - "scripts/pause_menu.gd"
   - "scripts/game_over_menu.gd"
-  - "scripts/level_up_ui.gd"
+  - "scripts/level_up_menu.gd"
 ---
 
 ### Screen fade (`FadeGlobal`)
@@ -32,7 +32,7 @@ Convention — groups spaced in tens so new layers fit between them:
 | 10 | HUD — `XPBar`, `LoadoutBar` |
 | 50 | `FadeGlobal` |
 | 90 | menus — `PauseMenu`, `GameOverMenu` |
-| 100 | `LevelUpUI` |
+| 100 | `LevelUpMenu` |
 
 The fade must sit above the HUD (or the XP bar shows through the black) and below the pause menu (or pausing mid-crossing hides the menu under the black). A new `CanvasLayer` picks its slot from this table. Members of the same group may share the group's number; where they overlap, tree order decides. For a fixed order inside a group, use a free number in its ten (11–19 for the HUD, for example). Never use another group's number.
 

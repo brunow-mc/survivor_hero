@@ -93,5 +93,5 @@ Trabalho em aberto do Survivor Hero. Atualizar quando um item surgir ou terminar
 - `enemy-steering.md`: rever "cheapest navigation lever" e os ~370 µs, medidos antes do `NavmeshMerger`. `performance.md` diz que `path_recalc_interval` não é alavanca de desempenho
 - Prioridade no steering
 - Forma do `is_combat_allowed()`
-- Padronizar `pause_menu.gd` e `game_over_menu.gd`: pause e game over concluídos (mesmo modelo: `BUTTON_DELAY = 0.2` por menu, guard `_acting` travando todos os botões, ajudante `_delayed()`, só a var do botão de foco; saiu o node `Reload_Timer`; game over perdeu as vars mortas `main_menu_btn`/`quit_btn`). Base compartilhado adiado para o `level_up_ui`
+- Padronizar `pause_menu.gd` e `game_over_menu.gd`: pause e game over concluídos (mesmo modelo: `BUTTON_DELAY = 0.2` por menu, guard `_acting` travando todos os botões, ajudante `_delayed()`, só a var do botão de foco; saiu o node `Reload_Timer`; game over perdeu as vars mortas `main_menu_btn`/`quit_btn`). Base compartilhado adiado para o `level_up_menu`
 - ESC e botão de pausa do controle durante o atraso de botão: pausam por outro caminho (InputManager), fora do guard botão a botão. Os dois funcionam igual no jogo; a solução futura resolve ambos

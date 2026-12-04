@@ -27,7 +27,7 @@ var is_animating_level_up: bool = false
 # ======================================
 func _ready() -> void:
 	# Imune à pausa: animações (tweens/lerp) concluem mesmo com o jogo
-	# pausado pelo level_up_ui. Valores não mudam durante a pausa porque
+	# pausado pelo level_up_menu. Valores não mudam durante a pausa porque
 	# add_xp é bloqueado por is_combat_allowed() no estado UPGRADE.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 

@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://c4lqh8k7mjxwb"]
 
-[ext_resource type="Script" uid="uid://7kgg5lva6eh3" path="res://scripts/level_up_ui.gd" id="1_level_up_script"]
-[ext_resource type="FontFile" uid="uid://os21wojhs3xa" path="res://fonts/8-bit Arcade In.ttf" id="3_svggg"]
-[ext_resource type="Theme" uid="uid://bt8vtjms5jrhf" path="res://ui/theme/bonus_desc.tres" id="4_rjfvn"]
-[ext_resource type="Theme" uid="uid://dpeinux0ngift" path="res://ui/theme/bonus_label.tres" id="4_vphjb"]
-[ext_resource type="AudioStream" uid="uid://cqd6x1inmxynu" path="res://audio/effects/item/tada_sound.mp3" id="5_rjfvn"]
-[ext_resource type="Texture2D" uid="uid://mmkbge4bnmjl" path="res://sprites/menu/level_up_frame_03.png" id="6_jlyfc"]
-[ext_resource type="Texture2D" uid="uid://4co54tvew4n4" path="res://sprites/menu/level_up_lines.png" id="6_qwotx"]
+[ext_resource type="Script" uid="uid://7kgg5lva6eh3" path="res://scripts/level_up_menu.gd" id="1_cvry5"]
+[ext_resource type="AudioStream" uid="uid://cqd6x1inmxynu" path="res://audio/effects/item/tada_sound.mp3" id="2_jsi81"]
+[ext_resource type="FontFile" uid="uid://os21wojhs3xa" path="res://fonts/8-bit Arcade In.ttf" id="3_hvoam"]
+[ext_resource type="Theme" uid="uid://dpeinux0ngift" path="res://ui/theme/bonus_label.tres" id="4_qvbvg"]
+[ext_resource type="Theme" uid="uid://bt8vtjms5jrhf" path="res://ui/theme/bonus_desc.tres" id="5_73785"]
+[ext_resource type="Texture2D" uid="uid://4co54tvew4n4" path="res://sprites/menu/level_up_lines.png" id="6_4jdx5"]
+[ext_resource type="Texture2D" uid="uid://mmkbge4bnmjl" path="res://sprites/menu/level_up_frame_03.png" id="7_m203k"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jlyfc"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_rjfvn"]
-font = ExtResource("3_svggg")
+font = ExtResource("3_hvoam")
 font_size = 34
 font_color = Color(0.7490196, 0.5372549, 0, 1)
 outline_size = 1
@@ -51,91 +51,91 @@ border_width_bottom = 2
 border_color = Color(0, 0, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0sypd"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 0, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oq4dk"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 192, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r0daa"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 384, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ilofx"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 576, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_827n1"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 768, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iatle"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 960, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n5s0s"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 1152, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7364s"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 1344, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e56kp"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 1536, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjno5"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 1728, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_imjrj"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 1920, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0gxdk"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 2112, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jlt2g"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 2304, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_viayy"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 2496, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5u8qd"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 2688, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuy3v"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 2880, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gc7uu"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 3072, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m7ce6"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 3264, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m1g2t"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 3456, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jdqr0"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 3648, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_koqmr"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 3840, 320, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oktaw"]
-atlas = ExtResource("6_qwotx")
+atlas = ExtResource("6_4jdx5")
 region = Rect2(0, 4032, 320, 192)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_otjec"]
@@ -212,11 +212,11 @@ animations = [{
 "speed": 9.0
 }]
 
-[node name="LevelUpUI" type="CanvasLayer" unique_id=830281645]
+[node name="LevelUpMenu" type="CanvasLayer" unique_id=830281645]
 process_mode = 3
 layer = 100
-script = ExtResource("1_level_up_script")
-level_up_sound = ExtResource("5_rjfvn")
+script = ExtResource("1_cvry5")
+level_up_sound = ExtResource("2_jsi81")
 level_up_sound_volume_db = -2.0
 
 [node name="Overlay" type="ColorRect" parent="." unique_id=1175686134]
@@ -272,7 +272,7 @@ theme_override_constants/separation = 6
 [node name="Option1" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer" unique_id=720984481]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_svggg")
+theme_override_fonts/font = ExtResource("3_hvoam")
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxFlat_vphjb")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jlyfc")
@@ -305,13 +305,13 @@ theme_override_constants/separation = 2
 
 [node name="NameLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option1/HBoxContainer/TextContainer" unique_id=1878649483]
 layout_mode = 2
-theme = ExtResource("4_vphjb")
+theme = ExtResource("4_qvbvg")
 text = "FIRE POWER LV2"
 
 [node name="DescLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option1/HBoxContainer/TextContainer" unique_id=679759804]
 custom_minimum_size = Vector2(0, 19)
 layout_mode = 2
-theme = ExtResource("4_rjfvn")
+theme = ExtResource("5_73785")
 text = "+10% DAMAGE
 -5 COOLDOWN"
 autowrap_mode = 3
@@ -319,7 +319,7 @@ autowrap_mode = 3
 [node name="Option2" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer" unique_id=1535773057]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_svggg")
+theme_override_fonts/font = ExtResource("3_hvoam")
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxFlat_vphjb")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jlyfc")
@@ -352,20 +352,20 @@ theme_override_constants/separation = 2
 
 [node name="NameLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option2/HBoxContainer/TextContainer" unique_id=416210100]
 layout_mode = 2
-theme = ExtResource("4_vphjb")
+theme = ExtResource("4_qvbvg")
 text = "SWIFT FEET LV1"
 
 [node name="DescLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option2/HBoxContainer/TextContainer" unique_id=632208710]
 custom_minimum_size = Vector2(0, 19)
 layout_mode = 2
-theme = ExtResource("4_rjfvn")
+theme = ExtResource("5_73785")
 text = "+10% SPEED"
 autowrap_mode = 3
 
 [node name="Option3" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer" unique_id=507342290]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_svggg")
+theme_override_fonts/font = ExtResource("3_hvoam")
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxFlat_vphjb")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jlyfc")
@@ -398,13 +398,13 @@ theme_override_constants/separation = 2
 
 [node name="NameLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option3/HBoxContainer/TextContainer" unique_id=382399690]
 layout_mode = 2
-theme = ExtResource("4_vphjb")
+theme = ExtResource("4_qvbvg")
 text = "RING ATTACK LV1"
 
 [node name="DescLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option3/HBoxContainer/TextContainer" unique_id=1114797160]
 custom_minimum_size = Vector2(0, 19)
 layout_mode = 2
-theme = ExtResource("4_rjfvn")
+theme = ExtResource("5_73785")
 text = "UNLOCK RING ATTACK"
 autowrap_mode = 3
 
@@ -417,7 +417,7 @@ frame_progress = 0.17850679
 
 [node name="LevelUpFrame" type="Sprite2D" parent="." unique_id=1176962628]
 position = Vector2(240, 135.00003)
-texture = ExtResource("6_jlyfc")
+texture = ExtResource("7_m203k")
 
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option1" to="." method="_on_option_pressed" binds= [0]]
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option2" to="." method="_on_option_pressed" binds= [1]]

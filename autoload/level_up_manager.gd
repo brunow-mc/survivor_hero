@@ -8,8 +8,8 @@ class_name LevelUpManager
 # -------------------------------------------------
 # UI
 # -------------------------------------------------
-const LEVEL_UP_UI_SCENE = preload("uid://c4lqh8k7mjxwb")
-var level_up_ui: CanvasLayer = null
+const LEVEL_UP_MENU_SCENE = preload("uid://c4lqh8k7mjxwb")
+var level_up_menu: CanvasLayer = null
 
 # -------------------------------------------------
 # SIGNALS
@@ -63,7 +63,7 @@ var is_waiting_for_choice: bool = false
 ## DIALOGUE e CUTSCENE amanhã). Quem abre uma transição lembra de onde veio,
 ## e nenhuma outra mexe nessa memória.
 ##
-## Hoje a pausa NÃO consegue se aninhar dentro deste menu: level_up_ui.gd
+## Hoje a pausa NÃO consegue se aninhar dentro deste menu: level_up_menu.gd
 ## consome a ação "pause" no _input() enquanto está visível, antes de o
 ## InputManager recebê-la no _unhandled_input(). Então previous_state também
 ## funcionaria agora — mas só por causa de uma regra que mora em OUTRO
@@ -87,9 +87,9 @@ func _ready() -> void:
 	else:
 		push_error("❌ LevelUpManager: XPManagerGlobal não encontrado!")
 
-	level_up_ui = LEVEL_UP_UI_SCENE.instantiate()
-	add_child(level_up_ui)
-	level_up_ui.option_selected.connect(_on_ui_option_selected)
+	level_up_menu = LEVEL_UP_MENU_SCENE.instantiate()
+	add_child(level_up_menu)
+	level_up_menu.option_selected.connect(_on_ui_option_selected)
 
 # =================================================
 # LEVEL UP
