@@ -19,6 +19,18 @@ var option_buttons: Array[Button] = []
 # Dados das opções atuais
 var current_options: Array = []
 
+## Hesitação entre clicar numa opção e a escolha valer (segundos). Vale para
+## todas as opções. Aqui não há fade nem troca de cena: é só um respiro antes
+## de o menu fechar e o jogo despausar. Mesmo padrão dos menus de pausa e game
+## over.
+const BUTTON_DELAY: float = 0.2
+
+## Uma opção por vez: ligado no primeiro clique, trava as demais durante a
+## hesitação. Zerado em _show_menu() — OBRIGATÓRIO aqui, porque uma escolha
+## pode conceder outro nível e reabrir o menu na hora (fila implícita); sem
+## zerar, o menu reaberto nasceria com as opções mortas.
+var _acting: bool = false
+
 signal option_selected(option_index: int)
 
 func _ready() -> void:
@@ -83,6 +95,7 @@ func _show_menu() -> void:
 		AudioManagerGlobal.play_sound(level_up_sound, level_up_sound_volume_db, level_up_sound_pitch_scale)
 
 	visible = true
+	_acting = false
 
 	# Dá foco no primeiro botão para navegação por teclado
 	option1.grab_focus()
@@ -91,6 +104,13 @@ func _on_option_pressed(option_index: int) -> void:
 	"""Chamado quando um botão é clicado"""
 	if option_index < 0 or option_index >= current_options.size():
 		return
+	if _acting:
+		return  # já há uma escolha em curso; as outras opções ficam travadas
+	_acting = true
+
+	# Hesitação curta. O timer marca COM A ÁRVORE PAUSADA (padrão de
+	# create_timer), preciso aqui porque o menu roda com o jogo pausado.
+	await get_tree().create_timer(BUTTON_DELAY).timeout
 
 	# Esconde ANTES de emitir: se a escolha conceder outro level
 	# (fila implícita), o novo menu reabre sincronamente DURANTE o
