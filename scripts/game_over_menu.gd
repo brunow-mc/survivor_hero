@@ -11,7 +11,7 @@ const MAIN_MENU_DEPARTURE_FADE_SECONDS: float = 0.2
 ## Hesitação entre clicar num botão e a ação acontecer (segundos). Vale para
 ## TODOS os botões deste menu. Curto de propósito: nos botões que trocam de
 ## cena ele SOMA ao escurecer da transição. Cada menu tem a sua constante.
-const BUTTON_DELAY: float = 0.2
+const BUTTON_DELAY: float = 0.3
 
 @onready var restart_btn: Button = $VBoxContainer/Restart_Btn
 

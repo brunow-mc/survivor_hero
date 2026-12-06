@@ -39,9 +39,6 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0sypd"]
-bg_color = Color(0.13, 0.093166664, 0, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rjfvn"]
 bg_color = Color(1, 0.72156864, 0, 1)
 border_width_left = 2
@@ -277,7 +274,6 @@ theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxFlat_vphjb")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jlyfc")
 theme_override_styles/hover = SubResource("StyleBoxFlat_qwotx")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_0sypd")
 theme_override_styles/focus = SubResource("StyleBoxFlat_rjfvn")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option1" unique_id=705134484]
@@ -324,7 +320,6 @@ theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxFlat_vphjb")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jlyfc")
 theme_override_styles/hover = SubResource("StyleBoxFlat_qwotx")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_0sypd")
 theme_override_styles/focus = SubResource("StyleBoxFlat_rjfvn")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option2" unique_id=467700063]
@@ -370,7 +365,6 @@ theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxFlat_vphjb")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jlyfc")
 theme_override_styles/hover = SubResource("StyleBoxFlat_qwotx")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_0sypd")
 theme_override_styles/focus = SubResource("StyleBoxFlat_rjfvn")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option3" unique_id=1303235063]

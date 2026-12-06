@@ -23,7 +23,7 @@ var current_options: Array = []
 ## todas as opções. Aqui não há fade nem troca de cena: é só um respiro antes
 ## de o menu fechar e o jogo despausar. Mesmo padrão dos menus de pausa e game
 ## over.
-const BUTTON_DELAY: float = 0.2
+const BUTTON_DELAY: float = 0.3
 
 ## Uma opção por vez: ligado no primeiro clique, trava as demais durante a
 ## hesitação. Zerado em _show_menu() — OBRIGATÓRIO aqui, porque uma escolha
