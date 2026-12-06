@@ -61,6 +61,10 @@ Trabalho em aberto do Survivor Hero. Atualizar quando um item surgir ou terminar
 
 - Silhuetas (`outline_color`, `fill_alpha`, `tolerance`), `arrival_hold_seconds` (StageConfig; hoje 0, orientar o usuário), `arrival_fade_seconds` (PlayerSpawner, por fase), `departure_fade_seconds` (StageDoor, por instância), `initial_spawn_delay`, `fallback_*` do snowflake, fades da chamber (`departure/arrival_fade_seconds`, cena base ou instância), `swap_sound_*`, `departure_fade_seconds`/`arrival_fade_seconds` das RoomDoors (Inspector, por instância), `MAIN_MENU_DEPARTURE_FADE_SECONDS` (game over e menu de pausa), `arrival_fade_seconds` do SceneArrival do menu principal, `RESTART_DEPARTURE_FADE_SECONDS`, `orbit_speed_effectiveness`
 - `ARRIVAL_CLEARANCE` (6.0)
+- DescLabel das opções do level up: (1) alerta da Godot — quebra automática sem largura mínima; funciona porque a largura vem dos contêineres; opcional definir `custom_minimum_size.x`. (2) a descrição vem do Data com `
+` manual (convertido em level_up_menu.gd), além do autowrap ligado — funciona, mas o `
+` acopla o dado ao tamanho do retângulo/fonte. Rumo: definir a largura e deixar o autowrap garantir o encaixe, usando `
+` só como exceção estética
 - `SpawnManagerConfig` merece atenção: muitas variáveis ainda não foram bem trabalhadas. Exemplo visto em teste: os inimigos precisam ficar muito longe para o teleporte agir (distâncias, margens da faixa de spawn e afins)
 - `steer_enemy_clearance` do gator: falta calibrar. Antes disso, Claude explica ao usuário como esse valor funciona, pois ele ainda não ficou totalmente claro
 
@@ -94,4 +98,5 @@ Trabalho em aberto do Survivor Hero. Atualizar quando um item surgir ou terminar
 - Prioridade no steering
 - Forma do `is_combat_allowed()`
 - Padronizar os menus: pause, game over e level up concluídos (mesmo modelo: `BUTTON_DELAY = 0.2` por menu, guard `_acting` travando os botões durante a hesitação, hesitação em código; saiu o node `Reload_Timer`; game over perdeu as vars mortas; no level up o guard é zerado em `_show_menu()` por causa da fila implícita). Base compartilhado (menu_base) ainda não feito; avaliar quando valer a pena
+- Estilo das opções do level_up_menu está em sobrescritas inline (theme_override_styles com StyleBoxFlat como sub-recursos da cena, compartilhados pelas 3 opções), diferente de pause/game over que usam o tema externo ui/theme/menu01.tres. Decidido: tema DEDICADO (ui/theme/level_up_option.tres) só para os retângulos (StyleBox) das opções; labels ficam de fora. Migração dos 4 StyleBoxFlat (normal/pressed/hover/focus) por cópia verbatim da cena, ou copiar/colar o recurso no editor. A fazer. Também evita a armadilha do editor em que desmarcar a caixinha de uma sobrescrita de RECURSO a remove e a Godot não deixa remarcar (só undo ou o seletor de recurso)
 - ESC e botão de pausa do controle durante o atraso de botão: pausam por outro caminho (InputManager), fora do guard botão a botão. Os dois funcionam igual no jogo; a solução futura resolve ambos

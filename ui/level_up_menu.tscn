@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://7kgg5lva6eh3" path="res://scripts/level_up_menu.gd" id="1_cvry5"]
 [ext_resource type="AudioStream" uid="uid://cqd6x1inmxynu" path="res://audio/effects/item/tada_sound.mp3" id="2_jsi81"]
 [ext_resource type="FontFile" uid="uid://os21wojhs3xa" path="res://fonts/8-bit Arcade In.ttf" id="3_hvoam"]
+[ext_resource type="Theme" uid="uid://cst8iruib037s" path="res://ui/theme/level_up_options.tres" id="4_jsi81"]
 [ext_resource type="Theme" uid="uid://dpeinux0ngift" path="res://ui/theme/bonus_label.tres" id="4_qvbvg"]
 [ext_resource type="Theme" uid="uid://bt8vtjms5jrhf" path="res://ui/theme/bonus_desc.tres" id="5_73785"]
 [ext_resource type="Texture2D" uid="uid://4co54tvew4n4" path="res://sprites/menu/level_up_lines.png" id="6_4jdx5"]
@@ -19,33 +20,6 @@ outline_color = Color(0.7490196, 0.5372549, 0, 1)
 shadow_size = 0
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2.12, 2.15)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vphjb"]
-bg_color = Color(0.7490196, 0.5372549, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jlyfc"]
-bg_color = Color(0.7490196, 0.5372549, 0, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qwotx"]
-bg_color = Color(1, 0.7166667, 0, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rjfvn"]
-bg_color = Color(1, 0.72156864, 0, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0sypd"]
 atlas = ExtResource("6_4jdx5")
@@ -269,12 +243,7 @@ theme_override_constants/separation = 6
 [node name="Option1" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer" unique_id=720984481]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_hvoam")
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = SubResource("StyleBoxFlat_vphjb")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_jlyfc")
-theme_override_styles/hover = SubResource("StyleBoxFlat_qwotx")
-theme_override_styles/focus = SubResource("StyleBoxFlat_rjfvn")
+theme = ExtResource("4_jsi81")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option1" unique_id=705134484]
 layout_mode = 1
@@ -315,12 +284,7 @@ autowrap_mode = 3
 [node name="Option2" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer" unique_id=1535773057]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_hvoam")
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = SubResource("StyleBoxFlat_vphjb")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_jlyfc")
-theme_override_styles/hover = SubResource("StyleBoxFlat_qwotx")
-theme_override_styles/focus = SubResource("StyleBoxFlat_rjfvn")
+theme = ExtResource("4_jsi81")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option2" unique_id=467700063]
 layout_mode = 1
@@ -360,12 +324,7 @@ autowrap_mode = 3
 [node name="Option3" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer" unique_id=507342290]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_hvoam")
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = SubResource("StyleBoxFlat_vphjb")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_jlyfc")
-theme_override_styles/hover = SubResource("StyleBoxFlat_qwotx")
-theme_override_styles/focus = SubResource("StyleBoxFlat_rjfvn")
+theme = ExtResource("4_jsi81")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option3" unique_id=1303235063]
 layout_mode = 1
