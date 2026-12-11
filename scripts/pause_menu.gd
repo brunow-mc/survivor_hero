@@ -9,6 +9,15 @@ const MAIN_MENU_DEPARTURE_FADE_SECONDS: float = 0.2
 ## cena ele SOMA ao escurecer da transição. Cada menu tem a sua constante.
 const BUTTON_DELAY: float = 0.3
 
+## Som do clique dos botões. Tocado pelo pool do AudioManager: soa com a
+## árvore pausada e, sendo curto, termina antes da limpeza de cena, então
+## sobrevive ao restart/Main Menu. Padrão na cena base; a instância do stage
+## pode substituir. Vazio = sem som.
+@export_group("Audio")
+@export var button_sound: AudioStream
+@export var button_sound_volume_db: float = 0.0
+@export var button_sound_pitch_scale: float = 1.0
+
 @onready var resume_btn: Button = $VBoxContainer/Resume_Btn
 
 ## Um botão por vez: ligado no primeiro clique, trava os demais durante a
@@ -42,6 +51,8 @@ func _delayed(action: Callable) -> void:
 	if _acting:
 		return
 	_acting = true
+	if button_sound:
+		AudioManagerGlobal.play_sound(button_sound, button_sound_volume_db, button_sound_pitch_scale)
 	await get_tree().create_timer(BUTTON_DELAY).timeout
 	action.call()
 

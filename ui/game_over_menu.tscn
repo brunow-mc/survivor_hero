@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://be5j45u2rjqv"]
 
 [ext_resource type="Script" uid="uid://b8jtwlmxweju2" path="res://scripts/game_over_menu.gd" id="1_tcoe8"]
+[ext_resource type="AudioStream" uid="uid://domjtd12cmrda" path="res://audio/effects/click/click_01.mp3" id="2_osl8v"]
 [ext_resource type="Theme" uid="uid://dicbwnfr3pupb" path="res://ui/theme/game_over_label.tres" id="2_y3651"]
 [ext_resource type="Theme" uid="uid://doe86ai6jpdu" path="res://ui/theme/menu01.tres" id="3_vyykp"]
 
 [node name="GameOverMenu" type="CanvasLayer" unique_id=1040086621]
 layer = 90
 script = ExtResource("1_tcoe8")
+button_sound = ExtResource("2_osl8v")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=494862197]
 anchors_preset = 15

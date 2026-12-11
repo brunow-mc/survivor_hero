@@ -8,6 +8,13 @@ extends CanvasLayer
 @export var level_up_sound_volume_db: float = 0.0
 @export var level_up_sound_pitch_scale: float = 1.0
 
+## Som do clique das opções. Tocado pelo pool do AudioManager: soa com a
+## árvore pausada e sobrevive ao menu sumir. Só o padrão da cena (o level up
+## não é instanciado por stage). Vazio = sem som.
+@export var button_sound: AudioStream
+@export var button_sound_volume_db: float = 0.0
+@export var button_sound_pitch_scale: float = 1.0
+
 # Referências aos botões
 @onready var option1: Button = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option1
 @onready var option2: Button = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/OptionsContainer/Option2
@@ -107,6 +114,9 @@ func _on_option_pressed(option_index: int) -> void:
 	if _acting:
 		return  # já há uma escolha em curso; as outras opções ficam travadas
 	_acting = true
+
+	if button_sound:
+		AudioManagerGlobal.play_sound(button_sound, button_sound_volume_db, button_sound_pitch_scale)
 
 	# Hesitação curta. O timer marca COM A ÁRVORE PAUSADA (padrão de
 	# create_timer), preciso aqui porque o menu roda com o jogo pausado.

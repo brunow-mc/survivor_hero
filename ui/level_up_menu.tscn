@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://7kgg5lva6eh3" path="res://scripts/level_up_menu.gd" id="1_cvry5"]
 [ext_resource type="AudioStream" uid="uid://cqd6x1inmxynu" path="res://audio/effects/item/tada_sound.mp3" id="2_jsi81"]
 [ext_resource type="FontFile" uid="uid://os21wojhs3xa" path="res://fonts/8-bit Arcade In.ttf" id="3_hvoam"]
+[ext_resource type="AudioStream" uid="uid://domjtd12cmrda" path="res://audio/effects/click/click_01.mp3" id="3_qvbvg"]
 [ext_resource type="Theme" uid="uid://cst8iruib037s" path="res://ui/theme/level_up_options.tres" id="4_jsi81"]
 [ext_resource type="Theme" uid="uid://dpeinux0ngift" path="res://ui/theme/bonus_label.tres" id="4_qvbvg"]
 [ext_resource type="Theme" uid="uid://bt8vtjms5jrhf" path="res://ui/theme/bonus_desc.tres" id="5_73785"]
@@ -189,6 +190,7 @@ layer = 100
 script = ExtResource("1_cvry5")
 level_up_sound = ExtResource("2_jsi81")
 level_up_sound_volume_db = -2.0
+button_sound = ExtResource("3_qvbvg")
 
 [node name="Overlay" type="ColorRect" parent="." unique_id=1175686134]
 anchors_preset = 15
@@ -365,8 +367,7 @@ autowrap_mode = 3
 position = Vector2(240, 135)
 sprite_frames = SubResource("SpriteFrames_otjec")
 autoplay = "default"
-frame = 7
-frame_progress = 0.17850679
+frame_progress = 0.9787177
 
 [node name="LevelUpFrame" type="Sprite2D" parent="." unique_id=1176962628]
 position = Vector2(240, 135.00003)

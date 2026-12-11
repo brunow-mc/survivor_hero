@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://doe86ai6jpdu" path="res://ui/theme/menu01.tres" id="1_5mxpo"]
 [ext_resource type="Script" uid="uid://dsb5rtshe01e5" path="res://scripts/pause_menu.gd" id="1_mhw3w"]
+[ext_resource type="AudioStream" uid="uid://domjtd12cmrda" path="res://audio/effects/click/click_01.mp3" id="2_fob5h"]
 
 [sub_resource type="InputEventAction" id="InputEventAction_mhw3w"]
 action = &"pause"
@@ -13,6 +14,7 @@ events = [SubResource("InputEventAction_mhw3w")]
 process_mode = 3
 layer = 90
 script = ExtResource("1_mhw3w")
+button_sound = ExtResource("2_fob5h")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1091836301]
 anchors_preset = 15
