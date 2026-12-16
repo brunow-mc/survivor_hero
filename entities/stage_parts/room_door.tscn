@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c3ajk3kgrct3p"]
 
 [ext_resource type="Script" uid="uid://d1d4r6b7yglk1" path="res://scripts/room_door.gd" id="1_m0dh6"]
+[ext_resource type="AudioStream" uid="uid://bd480561q0erw" path="res://audio/effects/door/padlock_01.mp3" id="2_fuw2j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_de74v"]
 resource_local_to_scene = true
@@ -11,6 +12,8 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("1_m0dh6")
+door_sound = ExtResource("2_fuw2j")
+door_sound_volume_db = 4.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2079690919]
 shape = SubResource("RectangleShape2D_de74v")

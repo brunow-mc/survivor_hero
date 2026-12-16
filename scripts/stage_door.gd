@@ -40,6 +40,14 @@ class_name StageDoor
 ## ainda na cena atual. 0 = corte seco.
 @export_range(0.0, 5.0, 0.05, "suffix:s") var departure_fade_seconds: float = 0.7
 
+## Som ao cruzar a porta. Pelo pool do AudioManager; curto, cabe no escurecer
+## da cena de saída (antes do stop_all_sounds da troca). Padrão na cena base;
+## a instância do stage pode substituir. Vazio = sem som.
+@export_group("Audio")
+@export var door_sound: AudioStream
+@export var door_sound_volume_db: float = 0.0
+@export var door_sound_pitch_scale: float = 1.0
+
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -57,6 +65,8 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _go() -> void:
+	if door_sound:
+		AudioManagerGlobal.play_sound(door_sound, door_sound_volume_db, door_sound_pitch_scale)
 	print("🚪 StageDoor: '%s' → %s" % [name, destination])
 	GameStateGlobal.go_to_scene(destination, departure_fade_seconds)
 
