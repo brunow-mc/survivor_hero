@@ -89,6 +89,22 @@ texture = ExtResource("1_nx8io")
 0:6/0/z_index = 2
 0:7/0 = 0
 0:7/0/z_index = 2
+2:4/0 = 0
+2:4/0/z_index = 2
+2:5/0 = 0
+2:5/0/z_index = 2
+3:5/0 = 0
+3:5/0/z_index = 2
+3:4/0 = 0
+3:4/0/z_index = 2
+3:6/0 = 0
+3:6/0/z_index = 2
+3:7/0 = 0
+3:7/0/z_index = 2
+2:6/0 = 0
+2:6/0/z_index = 2
+2:7/0 = 0
+2:7/0/z_index = 2
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2qnme"]
 resource_name = "doors_01_front"
@@ -177,6 +193,22 @@ texture = ExtResource("1_nx8io")
 0:6/0/z_index = 5
 0:7/0 = 0
 0:7/0/z_index = 5
+2:4/0 = 0
+2:4/0/z_index = 5
+2:5/0 = 0
+2:5/0/z_index = 5
+3:5/0 = 0
+3:5/0/z_index = 5
+3:6/0 = 0
+3:6/0/z_index = 5
+3:7/0 = 0
+3:7/0/z_index = 5
+2:6/0 = 0
+2:6/0/z_index = 5
+2:7/0 = 0
+2:7/0/z_index = 5
+3:4/0 = 0
+3:4/0/z_index = 5
 
 [resource]
 sources/0 = SubResource("TileSetAtlasSource_dhsrf")
